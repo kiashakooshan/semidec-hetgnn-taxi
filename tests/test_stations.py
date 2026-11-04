@@ -58,3 +58,12 @@ def test_normalization_uses_train_only_and_round_trips():
     x, y = window(Z, 6, 2, 2)                                                       # flattened windows invert too
     assert np.allclose(denormalize(y, st, k=2), window(F, 6, 2, 2)[1])
     with pytest.raises(ValueError): fit_stats(np.ones((5, 2)), drop[:5, :2], (0, 5))
+
+
+def test_radius_graph_hand():
+    from semidec.graph.geometric import radius_graph
+    P = np.array([[0.0, 0.0], [0.3, 0.0], [0.9, 0.0], [5.0, 5.0]])
+    adj = radius_graph(P, 0.5)
+    assert adj == {0: {1}, 1: {0}, 2: set(), 3: set()}            # 0-1 are 0.3 apart; 1-2 are 0.6 apart (> 0.5)
+    assert radius_graph(P, 0.6000001)[1] == {0, 2}
+    with pytest.raises(ValueError): radius_graph(P, 0)

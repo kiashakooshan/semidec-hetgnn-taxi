@@ -1,4 +1,4 @@
-# Roadmap (status after round 9)
+# Roadmap (status after round 10)
 
 | # | Step | Needs | Status |
 |---|------|-------|--------|
@@ -6,6 +6,8 @@
 | 1 | Real data: raw TLC zone counts (Track B), station series + features + splits (Track A) | - | DONE |
 | 2 | Meaning of dis_tt / pcc_tt / trans_tt (+ orientation) | - | DONE (P18, P20-P22) |
 | 3 | Station coordinates validated | scripts/validate_station_coordinates.py | DONE (provisional, A-29); 56 stations under inspection |
+| 3b | Visual checks (stations on zones, series vs file, partitions, matrices, Theorem-1 growth) | scripts/make_visual_checks.py | WAITING FOR USER RUN |
+| 3c | Conformance audit paper -> code | docs/CONFORMANCE.md | DONE |
 | 4 | Station graph builder: A_p, A_c, A_d (A-26), weight cleaning, leak-free variant | decision on A-26 | TODO |
 | 5 | Training/eval loop: batches, MSE, Adam (Table II), early stopping, RMSE/MAE/MAPE(%) in counts | GPU for speed | TODO |
 | 6 | Baselines DCRNN / Graph WaveNet / CCRNN on the same splits | reference code (GitHub) | TODO |
