@@ -73,3 +73,11 @@ See docs/ROADMAP.md for the remaining steps.
 3. Meaning of the three matrices established from the data (dis = distance kernel, pcc = Pearson of pick-ups, trans = trip counts [destination, origin]).
 4. Station coordinates recovered and validated (A-29). Track A (stations) is the main branch; Track B (TLC zones) is kept as a cross-check.
 5. Honest label everywhere: results are STATION level, not taxi level.
+
+## D15 Results of the first real-data visual checks (user's run)
+Cross-CLN edges on the 0.5 km station graph (934 edges), 2x5 grid (badly balanced: 1 to 56 nodes per cell): fixed 200, k-means 158 (-21%), k-medoids 167 (-16.5%), FCM 174 (-13%). The ordering k-means < k-medoids < FCM and the moderate gain are first indications only; rerun with the 5x2 grid and the size sweep (A-35).
+## D16 Order of work from here
+(1) build both station graphs + one real forward pass (build_station_graphs.py --smoke); (2) naive baselines on the real test period (floor to beat);
+(3) training loop; (4) trained baselines; (5) SC1/SC2/SC3; (6) partition + delay experiments on real positions; (7) Fig. 12 analogue, FL; (8) report.
+## D17 Trip-level data (Track C) - open feasibility check
+If Apr-Jun 2016 trips WITH coordinates can be obtained (BigQuery public TLC dataset, or archived CSVs), a trip-level graph (node = trip, position = pick-up, destination = drop-off) becomes possible. First test: monthly row counts must equal our profile of the official files (11,927,996 / 11,832,049 / 11,131,645) and most rows must have non-null, non-zero coordinates inside NYC. Until verified, Track A stays the main branch.

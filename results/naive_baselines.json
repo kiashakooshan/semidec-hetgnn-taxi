@@ -1,0 +1,20 @@
+{
+ "persistence (repeat last step)": {
+  "rmse": 26.543642844543626,
+  "mae": 13.522821567913732,
+  "mape_percent": 125.60639626946515,
+  "mape_coverage": 0.9520193259244936
+ },
+ "same time yesterday": {
+  "rmse": 16.191956669969095,
+  "mae": 8.05640401116255,
+  "mape_percent": 60.57955571946451,
+  "mape_coverage": 0.9520193259244936
+ },
+ "train time-of-day profile": {
+  "rmse": 14.461328762413391,
+  "mae": 7.433305339237198,
+  "mape_percent": 59.77575960394361,
+  "mape_coverage": 0.9520193259244936
+ }
+}

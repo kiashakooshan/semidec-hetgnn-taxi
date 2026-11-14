@@ -1,0 +1,61 @@
+{
+ "full": {
+  "connectivity": {
+   "edges": 2660,
+   "in_degree_min": 10,
+   "in_degree_mean": 10.0,
+   "in_degree_max": 10,
+   "nodes_without_incoming": 0,
+   "weight_min": 1.0,
+   "weight_max": 1.0,
+   "all_finite": true,
+   "any_negative": false
+  },
+  "proximity": {
+   "edges": 19596,
+   "in_degree_min": 1,
+   "in_degree_mean": 73.66917293233082,
+   "in_degree_max": 119,
+   "nodes_without_incoming": 0,
+   "weight_min": 0.018320283623860657,
+   "weight_max": 0.9912140291070733,
+   "all_finite": true,
+   "any_negative": false
+  },
+  "destination": {
+   "edges": 2660,
+   "in_degree_min": 10,
+   "in_degree_mean": 10.0,
+   "in_degree_max": 10,
+   "nodes_without_incoming": 0,
+   "weight_min": 0.18455589417352333,
+   "weight_max": 0.9915913900362858,
+   "all_finite": true,
+   "any_negative": false
+  }
+ },
+ "leakfree": {
+  "proximity": {
+   "edges": 19596,
+   "in_degree_min": 1,
+   "in_degree_mean": 73.66917293233082,
+   "in_degree_max": 119,
+   "nodes_without_incoming": 0,
+   "weight_min": 0.018320283623860657,
+   "weight_max": 0.9912140291070733,
+   "all_finite": true,
+   "any_negative": false
+  },
+  "correlation": {
+   "edges": 2660,
+   "in_degree_min": 10,
+   "in_degree_mean": 10.0,
+   "in_degree_max": 10,
+   "nodes_without_incoming": 0,
+   "weight_min": 0.24769369769980162,
+   "weight_max": 0.9503107845969092,
+   "all_finite": true,
+   "any_negative": false
+  }
+ }
+}

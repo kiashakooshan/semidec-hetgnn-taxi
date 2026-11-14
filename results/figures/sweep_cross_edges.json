@@ -1,0 +1,1 @@
+[{"grid": "3x3", "nonempty_cells": 9, "max_nodes_in_a_cell": 66, "fixed": 119, "kmeans": 100, "kmedoids": 113, "fcm": 111}, {"grid": "5x5", "nonempty_cells": 19, "max_nodes_in_a_cell": 40, "fixed": 231, "kmeans": 228, "kmedoids": 243, "fcm": 232}, {"grid": "8x8", "nonempty_cells": 40, "max_nodes_in_a_cell": 19, "fixed": 363, "kmeans": 351, "kmedoids": 390, "fcm": 353}]

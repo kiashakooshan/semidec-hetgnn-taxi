@@ -85,3 +85,12 @@ def test_optimizer_matches_table_ii():
 def test_paper_sized_model_builds_with_10_lstm_layers():
     m = HetGNNLSTM()
     assert m.lstm.num_layers == 10 and len(m.gnn.layers) == 3
+
+
+def test_model_with_two_relations_for_the_leakfree_graph():
+    torch.manual_seed(4)
+    rel = ("proximity", "correlation")
+    m = HetGNNLSTM(lstm_layers=2, relations=rel)
+    ei = {"proximity": torch.tensor([[0, 1], [1, 0]]), "correlation": torch.tensor([[1], [2]])}
+    out = m(torch.ones(3, 216), ei, {"proximity": torch.tensor([0.5, 0.5]), "correlation": torch.tensor([1.0])})
+    assert out.shape == (3, 216) and torch.isfinite(out).all()

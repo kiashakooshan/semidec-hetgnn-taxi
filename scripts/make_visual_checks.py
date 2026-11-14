@@ -30,7 +30,7 @@ ap.add_argument("--counts", default="data/processed/zone_counts_30min.npz")
 ap.add_argument("--zone-check", default="results/station_zone_check.csv")
 ap.add_argument("--n-stations", type=int, default=266)
 ap.add_argument("--radius-km", type=float, default=0.5)
-ap.add_argument("--grid", type=int, nargs=2, default=[2, 5], help="rows cols of the fixed CLN grid (2x5 = 10 CLNs)")
+ap.add_argument("--grid", type=int, nargs=2, default=[5, 2], help="rows cols of the fixed CLN grid (5x2 = 10 CLNs; the station cloud is taller than wide)")
 ap.add_argument("--out", default="results/figures")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
@@ -114,6 +114,16 @@ def fig5():
     ax.set_yscale("log"); ax.set_xlabel("hops L"); ax.set_ylabel("delay (units of t_r)"); ax.legend(); ax.set_title("Theorem 1 on the station graph")
     fig.savefig(f"{a.out}/fig5_theorem1_growth.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
+def sweep():
+    rows = []
+    for r, c in ((3, 3), (5, 5), (8, 8)):                       # 9, 25, 64 cells as in the paper's Fig. 10
+        fx = grid_assignment(P, r, c)
+        rec = dict(grid=f"{r}x{c}", nonempty_cells=int(len(np.unique(fx))), max_nodes_in_a_cell=int(np.bincount(fx).max()), fixed=cross_edge_count(adj, fx))
+        for m in ("kmeans", "kmedoids", "fcm"):
+            rec[m] = cross_edge_count(adj, adaptive_assignment_all_pairs(adj, P, fx, hops=1, method=m))
+        rows.append(rec); print("[sweep]", rec)
+    json.dump(rows, open(f"{a.out}/sweep_cross_edges.json", "w"))
+
 guard("fig1 stations on zones", fig1); guard("fig2 series vs station file", fig2)
-guard("fig3 partitions + Fig.11 numbers", fig3); guard("fig4 relation matrices", fig4); guard("fig5 Theorem 1 growth", fig5)
+guard("fig3 partitions + Fig.11 numbers", fig3); guard("sweep of grid sizes (Fig.10/11 numbers)", sweep); guard("fig4 relation matrices", fig4); guard("fig5 Theorem 1 growth", fig5)
 print("figures in", a.out)

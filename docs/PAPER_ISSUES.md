@@ -9,7 +9,7 @@ Each item says *where* so it can be re-checked.
 |----|-------|----------|
 | P1 | Eq. (8) and Eq. (16) put `(l+1)t_p` **inside** `2 t_r [...]`; Eq. (14)/(15) put it **outside**. They are different formulas. | Eq. (8) vs (15) |
 | P2 | `N_l(i)` is defined as nodes "l hops away", but the 2-hop proof uses the degrees of the 1-hop relays j,k. On the paper's own Fig. 15 graph: proof reading gives lower=18.3, shell reading gives 10.3 (t_r=1, t_p=0.1). | `tests/test_theorem1.py` |
-| P3 | Text claims delay grows **quadratically** in L, but Eq. (8) contains `sum_l (L-l+1)*l*d_i = d_i*L(L+1)(L+2)/6`, which is **cubic** in L. | `test_printed_weight_sum_is_cubic_not_quadratic` |
+| P3 | Text says the delay grows quadratically in L. The printed Eq. (8) contains the weight sum sum_l (L-l+1)*l*d_i = d_i*L(L+1)(L+2)/6, which is cubic asymptotically. BUT on the real station graph (node of degree 14, t_p = 0, L = 1..5) the log-log slope is 1.99 for the lower bound and 1.80 for the upper bound (results/figures/fig5), i.e. the paper's 'quadratic' description is consistent over the range it uses; the cubic term is hidden because shells of a finite graph saturate. (Our first wording, 'contradicts', overstated this.) | fig5, test_theorem1 |
 | P4 | Eq. (11): `2(ts+tr)+tp = 2x2(tr+tp)` is false unless tp=0; Eq. (12) `2 d_i (tr+tp)` conflicts with the derivation that counts tp once per layer. | Appendix |
 | P5 | Typos: Eq. (3) `dist(di,d2)` (should be dj); Eq. (7) `M^a` (should be `M^p`); Sec. IV-C says "MSE" but tables report RMSE; Fig. 10 says "CLA" (means CLN); Sec. IV-C "S2" (means SC2). | text |
 | P6 | Eq. (2)/(3) store the raw *distance* as the edge weight (larger distance = larger weight). Usually a similarity (inverse/kernel) is intended. | Eq. (2),(3) |
