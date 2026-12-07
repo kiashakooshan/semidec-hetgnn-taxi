@@ -81,3 +81,19 @@ Cross-CLN edges on the 0.5 km station graph (934 edges), 2x5 grid (badly balance
 (3) training loop; (4) trained baselines; (5) SC1/SC2/SC3; (6) partition + delay experiments on real positions; (7) Fig. 12 analogue, FL; (8) report.
 ## D17 Trip-level data (Track C) - open feasibility check
 If Apr-Jun 2016 trips WITH coordinates can be obtained (BigQuery public TLC dataset, or archived CSVs), a trip-level graph (node = trip, position = pick-up, destination = drop-off) becomes possible. First test: monthly row counts must equal our profile of the official files (11,927,996 / 11,832,049 / 11,131,645) and most rows must have non-null, non-zero coordinates inside NYC. Until verified, Track A stays the main branch.
+
+## D18 Decision on the data (summary)
+Main branch = Track A (266 stations): data complete and verified; nothing more is needed to train, compare baselines, partition, and time.
+Track C (trips with coordinates) is now plausible: the user holds a one-day CSV (391,282 rows, the 7 fields the paper lists). Acceptance test = scripts/check_trip_csv.py: the per-date row count must EQUAL the official count (profile JSONs). If it does, scripts/trip_graph_prototype.py builds the paper's taxi-level graph for one time slot and measures the semi-decentralized quantities on it.
+TA decision already taken: implement the paper's TEXT (not the authors' notebooks). Advice from other assistants to 'reproduce the authors' station numbers only' or 'fetch Baidu data' is superseded by what we have verified.
+## D19 Real-data results so far (user's runs)
+Graphs (k=10): connectivity 2,660 edges, proximity 19,596 (in-degree mean 73.7, max 119), destination 2,660, correlation 2,660; no node without incoming edges; weights finite and non-negative. One real forward pass of the untrained model: output (266, 216), finite, 140-218 ms on a laptop CPU (=> roughly 20-35 min per training epoch on CPU; GPU needed). Naive baselines: see P27. Partition numbers: see P26.
+
+## D20 TA meeting: directions for version 2 (v1 frozen at tag v1-paper-baseline, see V1_FREEZE.md)
+- Temporal model: replace the LSTM by a Transformer; always compare against an LSTM with the SAME features (time-of-day, day-of-week, longer context).
+- Mobility: taxis follow routes. OD-flow forecasting (zone level, from the 34.9 M real trips) is accepted as a START but is considered incomplete. The purpose is to use
+  mobility to REDUCE INFERENCE COST and to improve the semi-decentralized scheme (e.g. predictive node-to-cloudlet assignment, anticipating boundary crossings / handovers).
+- Spatial model: HetSAGE (SAGEConv per relation). The environment evolves in two ways: new node TYPES (e.g. bikes, buses) and new node COUNTS (e.g. new cars).
+- CORRECTION of our earlier wording: Algorithm 1 equals centralized inference exactly only if all cross-CLN messages are delivered each layer. The paper's SC3 (adjacent CLNs only)
+  and SC2 (radio range only) differ from SC1 in output AND cost. The real SC1/SC2/SC3 comparison is the first v2 task.
+- Improvement target: 'more than 100%' is read as 'at least 2x better' and is defined per benchmark (see the proposal): realistic on weak benchmarks, not on strong ones.

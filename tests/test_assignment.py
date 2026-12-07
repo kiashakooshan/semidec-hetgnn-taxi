@@ -1,8 +1,9 @@
+import pytest
 import numpy as np
 from semidec.graph.neighborhood import build_adj
 from semidec.partition.assignment import (cross_edge_count, grid_assignment, boundary_nodes,
                                           shared_region, adaptive_reassign_pair,
-                                          adaptive_assignment_all_pairs)
+                                          adaptive_assignment_all_pairs, refine_assignment, load_balance)
 
 def test_cross_edges_and_boundary_hand_graph():
     # 0-1-2-3 path, CLN: [0,0,1,1] -> exactly one cross edge (1,2)
@@ -57,3 +58,36 @@ def test_adaptive_is_deterministic_and_total():
     r2 = adaptive_assignment_all_pairs(adj, pos, assign, hops=1, seed=3)
     assert np.array_equal(r1, r2)
     assert set(np.unique(r1)) <= {0,1} and len(r1) == len(pos)
+
+
+def test_refine_fixes_a_misassigned_node_two_triangles_and_a_bridge():
+    adj = build_adj(6, [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5), (2, 3)])
+    a = np.array([0, 0, 0, 0, 1, 1])                     # node 3 belongs with 4 and 5
+    assert cross_edge_count(adj, a) == 2
+    r = refine_assignment(adj, a)
+    assert r.tolist() == [0, 0, 0, 1, 1, 1] and cross_edge_count(adj, r) == 1
+
+def test_refine_never_increases_cut_and_respects_balance():
+    n = 12
+    adj = build_adj(n, [(i, (i + 1) % n) for i in range(n)])          # ring
+    a = np.array([i % 2 for i in range(n)])                            # alternating labels: cut = 12
+    r = refine_assignment(adj, a, max_imbalance=1.5)
+    assert cross_edge_count(adj, r) < cross_edge_count(adj, a) == 12
+    c = np.bincount(r)
+    assert c.max() <= int(np.ceil(1.5 * n / 2)) and c.min() >= int(np.floor(n / 2 / 1.5))
+    assert np.array_equal(refine_assignment(adj, a, 1.5), r)           # deterministic
+
+def test_refine_balance_constraint_hand_checked():
+    adj = build_adj(4, [(0, 1), (0, 2), (0, 3)])                       # star: node 0 is the hub, alone in CLN 0
+    a = np.array([0, 1, 1, 1])                                          # cut = 3
+    # imbalance 1.0: cap = 2 per CLN.  The hub cannot join CLN 1 (it would hold 4), but leaf 1 may join the hub (2+2); leaf 2 then
+    # would make CLN 0 hold 3 > cap, so it stays.  Result [0,0,1,1], cut 2.
+    r = refine_assignment(adj, a, max_imbalance=1.0)
+    assert r.tolist() == [0, 0, 1, 1] and cross_edge_count(adj, r) == 2
+    # imbalance 4.0: leaves 1 and 2 join the hub, but node 3 must stay: CLN 1 may never become empty.  Result [0,0,0,1], cut 1.
+    r = refine_assignment(adj, a, max_imbalance=4.0)
+    assert r.tolist() == [0, 0, 0, 1] and np.bincount(r).min() >= 1 and cross_edge_count(adj, r) == 1
+
+def test_load_balance_hand():
+    assert load_balance(np.array([0, 0, 0, 1])) == pytest.approx(1.5)
+    assert load_balance(np.array([0, 2, 2, 0])) == pytest.approx(1.0)               # label 1 empty -> ignored

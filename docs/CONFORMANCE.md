@@ -24,6 +24,9 @@ Status key: **F** faithful | **F+A** faithful with an assumption the paper leave
 | Fig. 13-14 federated training | `federated/fedavg.py` | F for averaging; N for training loop | hand tests |
 | Metrics RMSE / MAE / MAPE | `metrics.py` | F+A: MAPE ignores zero targets (A-05) | hand tests |
 
+| Fig. 3 / Sec. III: taxi-level graph (nodes = taxis) | `data/trips.py`, `scripts/trip_graph_prototype.py` | F+A for one slot (node = trip; thp, thd swept; no road relation) | waits for trip CSV check |
+| (extension) edge-aware refinement of Algorithm 2 | `assignment.refine_assignment` | X | hand tests + real-graph measurement |
+
 ## Outside the paper (our additions, all labelled)
 Track B zone pipeline (`data/aggregate.py`, `data/zones.py`); checks of the mirrored station file (`compare.py`);
 meaning of the 3 matrices (`graph_inspect.py`); recovered station coordinates + validation (`station_coords.py`,

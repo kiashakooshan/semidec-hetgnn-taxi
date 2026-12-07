@@ -110,3 +110,45 @@ def adaptive_assignment_all_pairs(adj: Adj, positions: np.ndarray, assignment: n
     for a, b in pairs:
         assignment = adaptive_reassign_pair(adj, positions, assignment, a, b, hops, seed, method).assignment
     return assignment
+
+
+def load_balance(assignment: np.ndarray) -> float:
+    """max / mean number of nodes over the NON-EMPTY CLNs (1.0 = perfectly balanced)."""
+    c = np.bincount(np.asarray(assignment))
+    c = c[c > 0]
+    return float(c.max() / c.mean())
+
+
+def refine_assignment(adj: Adj, assignment: np.ndarray, max_imbalance: float = 1.5, max_passes: int = 20) -> np.ndarray:
+    """EDGE-AWARE refinement (our extension, not in the paper; docs/ASSUMPTIONS.md A-38).
+
+    Algorithm 2's k-means looks at node POSITIONS only.  Here every boundary node may move to a neighbouring CLN when that
+    strictly lowers the number of cross-CLN edges (gain = edges to the target - edges to its own CLN), provided the target keeps
+    at most ceil(max_imbalance * N/K) nodes and the source at least max(1, floor(N/K/max_imbalance)).  Each move lowers the cut by
+    >= 1, so the procedure terminates and the cut never increases.  Moves go only to CLNs the node is already connected to, i.e.
+    to adjacent CLNs, as the paper requires for boundary nodes.  K = number of non-empty CLNs of the input."""
+    a = np.asarray(assignment).copy()
+    labels = np.unique(a)
+    N, K = len(a), len(labels)
+    cap = int(np.ceil(max_imbalance * N / K))
+    floor_ = max(1, int(np.floor(N / K / max_imbalance)))
+    sizes = {int(l): int((a == l).sum()) for l in labels}
+    for _ in range(max_passes):
+        moved = 0
+        for u in range(N):
+            cu = int(a[u])
+            cnt: dict = {}
+            for w in adj[u]:
+                cnt[int(a[w])] = cnt.get(int(a[w]), 0) + 1
+            own, best, best_gain = cnt.get(cu, 0), None, 0
+            for c, k in sorted(cnt.items()):
+                if c != cu and k - own > best_gain and sizes[c] + 1 <= cap and sizes[cu] - 1 >= floor_:
+                    best, best_gain = c, k - own
+            if best is not None:
+                a[u] = best
+                sizes[cu] -= 1
+                sizes[best] += 1
+                moved += 1
+        if moved == 0:
+            break
+    return a

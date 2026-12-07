@@ -18,7 +18,8 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from semidec.data.station_coords import load_taxi_coords
 from semidec.graph.geometric import radius_graph
-from semidec.partition.assignment import grid_assignment, adaptive_assignment_all_pairs, cross_edge_count
+from semidec.partition.assignment import (grid_assignment, adaptive_assignment_all_pairs, cross_edge_count,
+                                          refine_assignment, load_balance)
 from semidec.delay.theorem1 import theorem1_bounds
 
 ap = argparse.ArgumentParser()
@@ -78,22 +79,26 @@ print("illustration graph: radius %.2f km, %d nodes, %d edges, mean degree %.2f"
 def fig3():
     rows, cols = a.grid
     fixed = grid_assignment(P, rows, cols)
-    res = {"fixed": cross_edge_count(adj, fixed)}
     assigns = {"fixed": fixed}
     for m in ("kmeans", "kmedoids", "fcm"):
         assigns[m] = adaptive_assignment_all_pairs(adj, P, fixed, hops=1, method=m)
-        res[m] = cross_edge_count(adj, assigns[m])
+    assigns["fixed+refine"] = refine_assignment(adj, fixed)
+    assigns["kmeans+refine"] = refine_assignment(adj, assigns["kmeans"])
+    res = {k: cross_edge_count(adj, v) for k, v in assigns.items()}
+    bal = {k: round(load_balance(v), 2) for k, v in assigns.items()}
     print("cross-CLN edges (lower = fewer messages):", res, "| nodes per CLN (fixed):", np.bincount(fixed).tolist())
-    json.dump(res, open(f"{a.out}/fig3_cross_edges.json", "w"))
-    fig, axs = plt.subplots(1, 2, figsize=(14, 9))
-    for ax, key in zip(axs, ("fixed", "kmeans")):
+    print("load balance (max/mean nodes per non-empty CLN; 1 = perfect):", bal)
+    json.dump(dict(cross_edges=res, balance=bal), open(f"{a.out}/fig3_cross_edges.json", "w"))
+    titles = {"fixed": "Fixed grid", "kmeans": "Adaptive (k-means, Algorithm 2)", "kmeans+refine": "k-means + edge-aware refinement (ours)"}
+    fig, axs = plt.subplots(1, 3, figsize=(21, 9))
+    for ax, key in zip(axs, titles):
         A = assigns[key]
         for u, nb in adj.items():
             for w in nb:
                 if u < w:
                     ax.plot(P[[u, w], 0], P[[u, w], 1], lw=.6, c="red" if A[u] != A[w] else "#cccccc", zorder=1)
         ax.scatter(P[:, 0], P[:, 1], c=A, cmap="tab10", s=22, zorder=2)
-        ax.set_title(f"{'Fixed grid' if key == 'fixed' else 'Adaptive (k-means)'}: {res[key]} cross-CLN edges (red)"); ax.set_aspect("equal")
+        ax.set_title(f"{titles[key]}: {res[key]} cross edges (red), balance {bal[key]}"); ax.set_aspect("equal")
     fig.savefig(f"{a.out}/fig3_partition_fixed_vs_adaptive.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
 def fig4():
@@ -119,8 +124,14 @@ def sweep():
     for r, c in ((3, 3), (5, 5), (8, 8)):                       # 9, 25, 64 cells as in the paper's Fig. 10
         fx = grid_assignment(P, r, c)
         rec = dict(grid=f"{r}x{c}", nonempty_cells=int(len(np.unique(fx))), max_nodes_in_a_cell=int(np.bincount(fx).max()), fixed=cross_edge_count(adj, fx))
+        km = None
         for m in ("kmeans", "kmedoids", "fcm"):
-            rec[m] = cross_edge_count(adj, adaptive_assignment_all_pairs(adj, P, fx, hops=1, method=m))
+            asg_m = adaptive_assignment_all_pairs(adj, P, fx, hops=1, method=m)
+            rec[m] = cross_edge_count(adj, asg_m)
+            km = asg_m if m == "kmeans" else km
+        rf, rk = refine_assignment(adj, fx), refine_assignment(adj, km)
+        rec.update({"fixed+refine": cross_edge_count(adj, rf), "kmeans+refine": cross_edge_count(adj, rk),
+                    "balance_fixed": round(load_balance(fx), 2), "balance_kmeans+refine": round(load_balance(rk), 2)})
         rows.append(rec); print("[sweep]", rec)
     json.dump(rows, open(f"{a.out}/sweep_cross_edges.json", "w"))
 

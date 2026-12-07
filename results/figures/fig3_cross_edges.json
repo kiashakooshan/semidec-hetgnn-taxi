@@ -1,1 +1,1 @@
-{"fixed": 153, "kmeans": 118, "kmedoids": 152, "fcm": 118}
+{"cross_edges": {"fixed": 153, "kmeans": 118, "kmedoids": 152, "fcm": 118, "fixed+refine": 112, "kmeans+refine": 100}, "balance": {"fixed": 2.77, "kmeans": 2.4, "kmedoids": 2.44, "fcm": 2.5, "fixed+refine": 2.64, "kmeans+refine": 2.27}}
