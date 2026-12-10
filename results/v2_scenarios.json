@@ -1,0 +1,401 @@
+{
+ "full": {
+  "relations": [
+   "connectivity",
+   "proximity",
+   "destination"
+  ],
+  "SC2": {
+   "0.1": {
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 0,
+      "share": 0.0
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 2,
+      "share": 0.00010206164523372117
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 2,
+      "share": 0.0007518796992481203
+     }
+    },
+    "messages_per_layer": 2,
+    "stations_without_incoming": 264,
+    "discrepancy": {
+     "relative_l2": 6.038613264536252e-06,
+     "mean_abs_diff": 3.6286070326241315e-07
+    }
+   },
+   "0.2": {
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 9,
+      "share": 0.0033834586466165413
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 228,
+      "share": 0.011635027556644213
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 169,
+      "share": 0.06353383458646616
+     }
+    },
+    "messages_per_layer": 228,
+    "stations_without_incoming": 107,
+    "discrepancy": {
+     "relative_l2": 5.772603344667004e-06,
+     "mean_abs_diff": 3.4522969372119405e-07
+    }
+   },
+   "0.5": {
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 80,
+      "share": 0.03007518796992481
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 1868,
+      "share": 0.09532557664829557
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 854,
+      "share": 0.32105263157894737
+     }
+    },
+    "messages_per_layer": 1868,
+    "stations_without_incoming": 10,
+    "discrepancy": {
+     "relative_l2": 5.111141945235431e-06,
+     "mean_abs_diff": 3.0427867159232846e-07
+    }
+   },
+   "1.0": {
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 630,
+      "share": 0.23684210526315788
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 6410,
+      "share": 0.32710757297407633
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 1784,
+      "share": 0.6706766917293233
+     }
+    },
+    "messages_per_layer": 6410,
+    "stations_without_incoming": 5,
+    "discrepancy": {
+     "relative_l2": 3.6036017263541e-06,
+     "mean_abs_diff": 2.0788951360373176e-07
+    }
+   },
+   "2.0": {
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 1832,
+      "share": 0.6887218045112782
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 19586,
+      "share": 0.9994896917738314
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 2407,
+      "share": 0.9048872180451127
+     }
+    },
+    "messages_per_layer": 19599,
+    "stations_without_incoming": 0,
+    "discrepancy": {
+     "relative_l2": 2.544886001487612e-06,
+     "mean_abs_diff": 1.339536765954108e-07
+    }
+   }
+  },
+  "SC3": {
+   "fixed grid": {
+    "clns": 9,
+    "adjacent_pairs": 15,
+    "balance": 2.7744360902255636,
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 2525,
+      "share": 0.9492481203007519
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 2633,
+      "share": 0.9898496240601504
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 718,
+    "halo_messages_per_layer_if_all_pairs_talk": 759,
+    "discrepancy": {
+     "relative_l2": 9.146464208242833e-07,
+     "mean_abs_diff": 3.1858359506031775e-08
+    }
+   },
+   "k-means": {
+    "clns": 9,
+    "adjacent_pairs": 17,
+    "balance": 2.4022556390977443,
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 2579,
+      "share": 0.9695488721804512
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 2629,
+      "share": 0.9883458646616541
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 730,
+    "halo_messages_per_layer_if_all_pairs_talk": 761,
+    "discrepancy": {
+     "relative_l2": 7.536224870818842e-07,
+     "mean_abs_diff": 1.6198274721546113e-08
+    }
+   },
+   "k-means+refine": {
+    "clns": 9,
+    "adjacent_pairs": 16,
+    "balance": 2.2669172932330826,
+    "coverage": {
+     "connectivity": {
+      "total": 2660,
+      "kept": 2564,
+      "share": 0.9639097744360903
+     },
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "destination": {
+      "total": 2660,
+      "kept": 2619,
+      "share": 0.9845864661654136
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 724,
+    "halo_messages_per_layer_if_all_pairs_talk": 761,
+    "discrepancy": {
+     "relative_l2": 8.587392130721128e-07,
+     "mean_abs_diff": 1.715216946251985e-08
+    }
+   }
+  }
+ },
+ "leakfree": {
+  "relations": [
+   "proximity",
+   "correlation"
+  ],
+  "SC2": {
+   "0.1": {
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 2,
+      "share": 0.00010206164523372117
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 0,
+      "share": 0.0
+     }
+    },
+    "messages_per_layer": 2,
+    "stations_without_incoming": 264,
+    "discrepancy": {
+     "relative_l2": 3.1274316825147253e-06,
+     "mean_abs_diff": 1.83650243457123e-07
+    }
+   },
+   "0.2": {
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 228,
+      "share": 0.011635027556644213
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 87,
+      "share": 0.03270676691729323
+     }
+    },
+    "messages_per_layer": 228,
+    "stations_without_incoming": 107,
+    "discrepancy": {
+     "relative_l2": 2.764891632978106e-06,
+     "mean_abs_diff": 1.6100186428502639e-07
+    }
+   },
+   "0.5": {
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 1868,
+      "share": 0.09532557664829557
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 389,
+      "share": 0.1462406015037594
+     }
+    },
+    "messages_per_layer": 1868,
+    "stations_without_incoming": 10,
+    "discrepancy": {
+     "relative_l2": 1.9325341327203205e-06,
+     "mean_abs_diff": 1.0869917588252065e-07
+    }
+   },
+   "1.0": {
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 6410,
+      "share": 0.32710757297407633
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 782,
+      "share": 0.293984962406015
+     }
+    },
+    "messages_per_layer": 6410,
+    "stations_without_incoming": 5,
+    "discrepancy": {
+     "relative_l2": 1.427376332685526e-06,
+     "mean_abs_diff": 8.119630479086482e-08
+    }
+   },
+   "2.0": {
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 19586,
+      "share": 0.9994896917738314
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 1428,
+      "share": 0.5368421052631579
+     }
+    },
+    "messages_per_layer": 19587,
+    "stations_without_incoming": 0,
+    "discrepancy": {
+     "relative_l2": 1.0240181609333376e-06,
+     "mean_abs_diff": 5.689603455039105e-08
+    }
+   }
+  },
+  "SC3": {
+   "fixed grid": {
+    "clns": 9,
+    "adjacent_pairs": 15,
+    "balance": 2.7744360902255636,
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 2193,
+      "share": 0.8244360902255639
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 746,
+    "halo_messages_per_layer_if_all_pairs_talk": 947,
+    "discrepancy": {
+     "relative_l2": 5.873290547242505e-07,
+     "mean_abs_diff": 3.1908950148817894e-08
+    }
+   },
+   "k-means": {
+    "clns": 9,
+    "adjacent_pairs": 17,
+    "balance": 2.4022556390977443,
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 2313,
+      "share": 0.8695488721804512
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 796,
+    "halo_messages_per_layer_if_all_pairs_talk": 955,
+    "discrepancy": {
+     "relative_l2": 5.457342240333674e-07,
+     "mean_abs_diff": 2.6944773523496224e-08
+    }
+   },
+   "k-means+refine": {
+    "clns": 9,
+    "adjacent_pairs": 16,
+    "balance": 2.2669172932330826,
+    "coverage": {
+     "proximity": {
+      "total": 19596,
+      "kept": 19596,
+      "share": 1.0
+     },
+     "correlation": {
+      "total": 2660,
+      "kept": 2261,
+      "share": 0.85
+     }
+    },
+    "halo_messages_per_layer_adjacent_only": 780,
+    "halo_messages_per_layer_if_all_pairs_talk": 955,
+    "discrepancy": {
+     "relative_l2": 6.189726491356851e-07,
+     "mean_abs_diff": 3.1709404879620706e-08
+    }
+   }
+  }
+ }
+}

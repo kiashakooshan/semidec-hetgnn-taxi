@@ -97,3 +97,8 @@ Graphs (k=10): connectivity 2,660 edges, proximity 19,596 (in-degree mean 73.7, 
 - CORRECTION of our earlier wording: Algorithm 1 equals centralized inference exactly only if all cross-CLN messages are delivered each layer. The paper's SC3 (adjacent CLNs only)
   and SC2 (radio range only) differ from SC1 in output AND cost. The real SC1/SC2/SC3 comparison is the first v2 task.
 - Improvement target: 'more than 100%' is read as 'at least 2x better' and is defined per benchmark (see the proposal): realistic on weak benchmarks, not on strong ones.
+
+## D21 v2 task 1 started (SC1 / SC2 / SC3 compared as graphs)
+Measured without a trained model: share of edges kept per relation, messages per GNN layer, stations left without incoming edges, and the output discrepancy to SC1 (same weights).
+Reading guide: SC2 at the paper's 0.1 km is expected to keep almost no edges (P23); SC3 loses only edges between non-adjacent CLNs; the gap between 'adjacent only' and 'if all pairs talk'
+message counts is exactly the cost / accuracy trade-off that exact partitioned inference (v1) hides.
