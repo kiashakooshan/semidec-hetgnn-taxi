@@ -102,3 +102,10 @@ Graphs (k=10): connectivity 2,660 edges, proximity 19,596 (in-degree mean 73.7, 
 Measured without a trained model: share of edges kept per relation, messages per GNN layer, stations left without incoming edges, and the output discrepancy to SC1 (same weights).
 Reading guide: SC2 at the paper's 0.1 km is expected to keep almost no edges (P23); SC3 loses only edges between non-adjacent CLNs; the gap between 'adjacent only' and 'if all pairs talk'
 message counts is exactly the cost / accuracy trade-off that exact partitioned inference (v1) hides.
+
+## D22 v2 task 1: first real results (user's run, 266 stations, 9 CLNs from the 5x2 grid)
+- SC2 (direct radio range) is almost empty at 0.1 km and needs 1-2 km to be useful (P28).
+- SC3 (adjacent CLNs) keeps 95-100% of local edges and 82-87% of the long-range correlation edges; saves 5% (full graph) to 21% (leak-free graph) of the messages that exact partitioned inference would send (P29).
+- The CLNs are badly balanced (max/mean 2.3-2.8): the fixed grid over Manhattan is a weak baseline and the edge-aware refinement does not rebalance. A load-aware assignment is part of task 5.
+- The previous 'output diff 0.000' was a metric failure (P30), fixed.
+Next: rerun with --discrepancy (embedding column + grid sweep), then HetSAGE (task 2).

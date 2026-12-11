@@ -26,7 +26,7 @@ ap.add_argument("--dataset", default="data/processed/station_dataset.npz")
 ap.add_argument("--k", type=int, default=10); ap.add_argument("--val-steps", type=int, default=672); ap.add_argument("--test-steps", type=int, default=672)
 ap.add_argument("--radio-km", type=float, nargs="+", default=[0.1, 0.2, 0.5, 1.0, 2.0])
 ap.add_argument("--grid", type=int, nargs=2, default=[5, 2]); ap.add_argument("--partition-radius", type=float, default=0.5)
-ap.add_argument("--discrepancy", action="store_true"); ap.add_argument("--out", default="results/v2_scenarios.json")
+ap.add_argument("--sweep-grids", nargs="+", default=["3x3", "5x5", "8x8"]); ap.add_argument("--discrepancy", action="store_true"); ap.add_argument("--out", default="results/v2_scenarios.json")
 a = ap.parse_args()
 
 P = load_taxi_coords(a.taxi, n_expected=a.n_stations)[["x_km", "y_km"]].values
@@ -45,34 +45,52 @@ model = x = None
 if a.discrepancy:
     import torch
     from semidec.model.hetgnn_lstm import HetGNNLSTM
-    from semidec.v2.scenarios_torch import output_discrepancy
+    from semidec.v2.scenarios_torch import output_discrepancy, embedding_discrepancy, input_sensitivity
     x, _ = window(np.load(a.dataset)["F"], bounds["test"][0], 12, 12)
 shares = lambda cov: " ".join(f"{k}={v['share']:.1%}" for k, v in cov.items())
+fmt = lambda r: f" | embedding diff {r['embedding']['relative_l2']:.3f} ({r['embedding']['share_of_max']:.0%} of the no-edge effect), final output diff {r['discrepancy']['relative_l2']:.4f}"
+def disc(rec, rel, out):
+    rec["discrepancy"] = output_discrepancy(model, x, rel, out); rec["embedding"] = embedding_discrepancy(model, x, rel, out)
 report = {}
 for vname, rel in variants.items():
     N = len(P); rep = report[vname] = {"relations": list(rel), "SC2": {}, "SC3": {}}
     if a.discrepancy:
         torch.manual_seed(0); model = HetGNNLSTM(relations=tuple(rel)).eval()
+        rep["input_sensitivity_10pct"] = input_sensitivity(model, x, rel)
+        print(f"(untrained model: final output changes by {rep['input_sensitivity_10pct']:.2e} (relative) when the input changes by 10%; near 0 means the final output ignores the graph, use the embedding column)")
     print(f"\n===== graph variant '{vname}' ({', '.join(rel)}), {N} stations =====")
     print(f"SC1 centralized: 100% of edges; {N} uploads + {N} downloads per inference; no per-layer messages")
     print("SC2 fully decentralized (direct radio range):")
     for r in a.radio_km:
         out = sc2_relations(rel, P, r); cov = edge_coverage(rel, out)
         rec = dict(coverage=cov, messages_per_layer=decentralized_messages_per_layer(out), stations_without_incoming=nodes_without_incoming(out))
-        if a.discrepancy: rec["discrepancy"] = output_discrepancy(model, x, rel, out)
+        if a.discrepancy: disc(rec, rel, out)
         rep["SC2"][str(r)] = rec
         print(f"  range {r:4.1f} km: kept {shares(cov)} | msgs/layer {rec['messages_per_layer']} | stations hearing nobody {rec['stations_without_incoming']}"
-              + (f" | output diff {rec['discrepancy']['relative_l2']:.3f}" if a.discrepancy else ""))
+              + (fmt(rec) if a.discrepancy else ""))
     print("SC3 semi-decentralized (adjacent CLNs only):")
     for name, A in assigns.items():
         pairs = cln_adjacent_pairs(rel["proximity"], A); out = sc3_relations(rel, A, pairs); cov = edge_coverage(rel, out)
         rec = dict(clns=int(len(np.unique(A))), adjacent_pairs=len(pairs), balance=load_balance(A), coverage=cov,
                    halo_messages_per_layer_adjacent_only=halo_messages_per_layer(out, A), halo_messages_per_layer_if_all_pairs_talk=halo_messages_per_layer(rel, A))
-        if a.discrepancy: rec["discrepancy"] = output_discrepancy(model, x, rel, out)
+        if a.discrepancy: disc(rec, rel, out)
         rep["SC3"][name] = rec
         print(f"  {name:15s}: {rec['clns']} CLNs, {len(pairs)} adjacent pairs, balance {rec['balance']:.2f} | kept {shares(cov)} | "
               f"msgs/layer {rec['halo_messages_per_layer_adjacent_only']} (exact partitioned inference would need {rec['halo_messages_per_layer_if_all_pairs_talk']})"
-              + (f" | output diff {rec['discrepancy']['relative_l2']:.3f}" if a.discrepancy else ""))
+              + (fmt(rec) if a.discrepancy else ""))
+    print("SC3 grid-size sweep (more, smaller CLNs): fixed grid and k-means")
+    rep["SC3_sweep"] = {}
+    for g in a.sweep_grids:
+        r_, c_ = (int(t) for t in g.split("x"))
+        fx = grid_assignment(P, r_, c_)
+        for nm, A in (("fixed", fx), ("k-means", adaptive_assignment_all_pairs(adj, P, fx, hops=1, method="kmeans"))):
+            pairs = cln_adjacent_pairs(rel["proximity"], A); out = sc3_relations(rel, A, pairs); cov = edge_coverage(rel, out)
+            rec = dict(clns=int(len(np.unique(A))), adjacent_pairs=len(pairs), balance=load_balance(A), coverage=cov,
+                       msgs_adjacent_only=halo_messages_per_layer(out, A), msgs_if_all_pairs_talk=halo_messages_per_layer(rel, A))
+            if a.discrepancy: disc(rec, rel, out)
+            rep["SC3_sweep"][f"{g}/{nm}"] = rec
+            print(f"  {g:4s} {nm:8s}: {rec['clns']:2d} CLNs, {len(pairs):3d} adjacent pairs, balance {rec['balance']:.2f} | kept {shares(cov)} | msgs/layer {rec['msgs_adjacent_only']} (all pairs: {rec['msgs_if_all_pairs_talk']})"
+                  + (fmt(rec) if a.discrepancy else ""))
 os.makedirs("results", exist_ok=True)
 json.dump(report, open(a.out, "w"), indent=1, default=float)
 print("\nwrote", a.out)

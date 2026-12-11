@@ -5,7 +5,7 @@ scheme; HetSAGE for an evolving environment (new node TYPES and new node COUNTS)
 
 | # | Task | New modules | Status |
 |---|------|-------------|--------|
-| 1 | SC1 / SC2 / SC3 as graphs: edge coverage, messages per layer, output discrepancy | `v2/scenarios.py`, `v2/scenarios_torch.py`, `scripts/v2_compare_scenarios.py` | CODE READY, waiting for user run |
+| 1 | SC1 / SC2 / SC3 as graphs: edge coverage, messages per layer, output discrepancy | `v2/scenarios.py`, `v2/scenarios_torch.py`, `scripts/v2_compare_scenarios.py` | RESULTS IN (structural, D22); embedding discrepancy + grid sweep added; trained-weights rerun pending |
 | 2 | HetSAGE layer (SAGEConv per relation) + inductive tests (unseen nodes, new node counts) | `v2/hetsage.py` | next |
 | 3 | Transformer temporal module with time-of-day / day-of-week features and a longer context; ablation vs LSTM with the SAME features | `v2/temporal_transformer.py` | next |
 | 4 | OD-flow tensors per 30-min slot at zone level (34.9 M real trips) + OD forecasting model | `v2/od.py` | planned |
