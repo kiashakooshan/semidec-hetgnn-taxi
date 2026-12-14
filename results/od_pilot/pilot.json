@@ -1,0 +1,277 @@
+{
+  "input_rows": [
+    11927996,
+    11832049,
+    11131645
+  ],
+  "inputs_sha256": {
+    "nyc-april.parquet": "cafbeda73504c82b85de0ebc903ff5ba1cdd6002583a94cfa811191a9bf80a21",
+    "nyc-05.parquet": "7cf0814f26ce14fe9a4256c3ee0afdd78af93a7dabc04e1b7b2702cef051586d",
+    "nyc-06.parquet": "23286b2f9889af17a6cedac61e5bd4bafcf83577e6d5474d8f3968db84d68be1",
+    "nyc-zones.zip": "f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17"
+  },
+  "eligible_completed_trips": 32555014,
+  "retained_completed_trips": 2287329,
+  "pairs": [
+    [
+      237,
+      236
+    ],
+    [
+      236,
+      237
+    ],
+    [
+      239,
+      238
+    ],
+    [
+      239,
+      142
+    ],
+    [
+      237,
+      162
+    ],
+    [
+      237,
+      161
+    ],
+    [
+      142,
+      239
+    ],
+    [
+      238,
+      239
+    ],
+    [
+      161,
+      237
+    ],
+    [
+      141,
+      236
+    ],
+    [
+      186,
+      161
+    ],
+    [
+      107,
+      170
+    ],
+    [
+      186,
+      230
+    ],
+    [
+      234,
+      170
+    ],
+    [
+      237,
+      141
+    ],
+    [
+      141,
+      237
+    ],
+    [
+      237,
+      140
+    ],
+    [
+      263,
+      236
+    ],
+    [
+      230,
+      186
+    ],
+    [
+      48,
+      68
+    ],
+    [
+      262,
+      236
+    ],
+    [
+      236,
+      141
+    ],
+    [
+      162,
+      170
+    ],
+    [
+      236,
+      239
+    ],
+    [
+      236,
+      262
+    ],
+    [
+      236,
+      75
+    ],
+    [
+      170,
+      234
+    ],
+    [
+      142,
+      238
+    ],
+    [
+      186,
+      170
+    ],
+    [
+      263,
+      141
+    ],
+    [
+      79,
+      107
+    ],
+    [
+      239,
+      236
+    ]
+  ],
+  "history": 48,
+  "horizon": 1,
+  "bounds": [
+    0,
+    3024,
+    3696,
+    4368
+  ],
+  "epochs": 5,
+  "boundary_zone_ids": [
+    142,
+    239,
+    170,
+    161,
+    238,
+    162
+  ],
+  "move_penalty": 5,
+  "scores": {
+    "persistence": {
+      "mae": 4.493721961975098,
+      "rmse": 6.392981052398682
+    },
+    "yesterday": {
+      "mae": 5.52841329574585,
+      "rmse": 8.440698623657227
+    },
+    "slot_profile": {
+      "mae": 5.1340813636779785,
+      "rmse": 7.948276042938232
+    },
+    "lstm-7": {
+      "seed": 7,
+      "epoch": 5,
+      "params": 10688,
+      "mae": 3.8035409450531006,
+      "rmse": 5.4398932456970215
+    },
+    "lstm-19": {
+      "seed": 19,
+      "epoch": 5,
+      "params": 10688,
+      "mae": 3.775907278060913,
+      "rmse": 5.414939880371094
+    },
+    "lstm-31": {
+      "seed": 31,
+      "epoch": 5,
+      "params": 10688,
+      "mae": 3.8721728324890137,
+      "rmse": 5.556454658508301
+    },
+    "transformer-7": {
+      "seed": 7,
+      "epoch": 5,
+      "params": 12320,
+      "mae": 3.760176181793213,
+      "rmse": 5.374241828918457
+    },
+    "transformer-19": {
+      "seed": 19,
+      "epoch": 5,
+      "params": 12320,
+      "mae": 3.756290912628174,
+      "rmse": 5.314574241638184
+    },
+    "transformer-31": {
+      "seed": 31,
+      "epoch": 5,
+      "params": 12320,
+      "mae": 3.782628297805786,
+      "rmse": 5.4607930183410645
+    }
+  },
+  "placement": {
+    "fixed": {
+      "cross_cloudlet_completed_trips": 63305,
+      "zone_reassignments": 0,
+      "weighted_cost": 63305.0
+    },
+    "train_fitted_static": {
+      "cross_cloudlet_completed_trips": 34642,
+      "zone_reassignments": 0,
+      "weighted_cost": 34642.0,
+      "setup_moves_before_test": 4
+    },
+    "persistence": {
+      "cross_cloudlet_completed_trips": 35076,
+      "zone_reassignments": 78,
+      "weighted_cost": 35466.0
+    },
+    "yesterday": {
+      "cross_cloudlet_completed_trips": 35072,
+      "zone_reassignments": 78,
+      "weighted_cost": 35462.0
+    },
+    "slot_profile": {
+      "cross_cloudlet_completed_trips": 34816,
+      "zone_reassignments": 4,
+      "weighted_cost": 34836.0
+    },
+    "lstm-7": {
+      "cross_cloudlet_completed_trips": 34661,
+      "zone_reassignments": 4,
+      "weighted_cost": 34681.0
+    },
+    "lstm-19": {
+      "cross_cloudlet_completed_trips": 34661,
+      "zone_reassignments": 4,
+      "weighted_cost": 34681.0
+    },
+    "lstm-31": {
+      "cross_cloudlet_completed_trips": 34816,
+      "zone_reassignments": 4,
+      "weighted_cost": 34836.0
+    },
+    "transformer-7": {
+      "cross_cloudlet_completed_trips": 34696,
+      "zone_reassignments": 4,
+      "weighted_cost": 34716.0
+    },
+    "transformer-19": {
+      "cross_cloudlet_completed_trips": 34831,
+      "zone_reassignments": 4,
+      "weighted_cost": 34851.0
+    },
+    "transformer-31": {
+      "cross_cloudlet_completed_trips": 34661,
+      "zone_reassignments": 4,
+      "weighted_cost": 34681.0
+    }
+  }
+}

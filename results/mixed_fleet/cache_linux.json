@@ -1,0 +1,44 @@
+[
+  {
+    "seed": 7,
+    "rounds": 672,
+    "max_abs_error": 1.52587890625e-05,
+    "changed_rounded_rounds": 0,
+    "hybrid_ms": [
+      1.2949675,
+      2.367691499999999
+    ],
+    "compact_ms": [
+      0.748872,
+      1.6607570999999997
+    ]
+  },
+  {
+    "seed": 19,
+    "rounds": 672,
+    "max_abs_error": 1.52587890625e-05,
+    "changed_rounded_rounds": 0,
+    "hybrid_ms": [
+      1.25744,
+      2.1971938999999985
+    ],
+    "compact_ms": [
+      0.765807,
+      1.3682011499999982
+    ]
+  },
+  {
+    "seed": 31,
+    "rounds": 672,
+    "max_abs_error": 3.0517578125e-05,
+    "changed_rounded_rounds": 0,
+    "hybrid_ms": [
+      1.2043655,
+      2.1237655999999996
+    ],
+    "compact_ms": [
+      0.7382195,
+      1.3248933999999999
+    ]
+  }
+]

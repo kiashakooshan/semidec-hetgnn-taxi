@@ -1,0 +1,76 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "numpy": "2.5.4",
+  "cpu_count": 12,
+  "start_method": "spawn",
+  "verified": false,
+  "runs": [
+    {
+      "policy": "adjacent_one",
+      "seed": 7,
+      "requests": 317473,
+      "served": 196343,
+      "served_pct": 61.84557426930794,
+      "repositionings": 46153,
+      "empty_km_proxy": 49210.14,
+      "decision_ms_p50": 0.7765,
+      "decision_ms_p95": 1.6687
+    },
+    {
+      "policy": "adjacent",
+      "seed": 7,
+      "requests": 317473,
+      "served": 196343,
+      "served_pct": 61.84557426930794,
+      "repositionings": 46153,
+      "empty_km_proxy": 49210.14,
+      "decision_ms_p50": 1.7052,
+      "decision_ms_p95": 3.2438
+    },
+    {
+      "policy": "adjacent",
+      "seed": 19,
+      "requests": 317473,
+      "served": 196324,
+      "served_pct": 61.839589508399136,
+      "repositionings": 46172,
+      "empty_km_proxy": 49223.11,
+      "decision_ms_p50": 1.6711,
+      "decision_ms_p95": 2.9367
+    },
+    {
+      "policy": "adjacent_one",
+      "seed": 19,
+      "requests": 317473,
+      "served": 196324,
+      "served_pct": 61.839589508399136,
+      "repositionings": 46172,
+      "empty_km_proxy": 49223.11,
+      "decision_ms_p50": 0.6329,
+      "decision_ms_p95": 1.3416
+    },
+    {
+      "policy": "adjacent_one",
+      "seed": 31,
+      "requests": 317473,
+      "served": 196348,
+      "served_pct": 61.847149206389204,
+      "repositionings": 46181,
+      "empty_km_proxy": 49223.22,
+      "decision_ms_p50": 0.6076,
+      "decision_ms_p95": 1.2979
+    },
+    {
+      "policy": "adjacent",
+      "seed": 31,
+      "requests": 317473,
+      "served": 196348,
+      "served_pct": 61.847149206389204,
+      "repositionings": 46181,
+      "empty_km_proxy": 49223.22,
+      "decision_ms_p50": 1.6386,
+      "decision_ms_p95": 3.491
+    }
+  ]
+}
